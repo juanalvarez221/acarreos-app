@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acarreos Angel - Gestión Profesional</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">🚚 Acarreos Angel</div>
+      <div>
+        <button id="btnNotificaciones" class="btn-icon" title="Notificaciones">🔔 <span id="badgeNotificaciones">0</span></button>
+        <button id="btnConfig" class="btn-icon" title="Configuración">⚙️</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <div class="container">
+    <!-- VISTA: INICIO -->
+    <section id="inicio" class="view active">
+      <div class="hero">
+        <h1 class="hero-title">¡Hola Angel! 👋</h1>
+        <p class="hero-subtitle">Gestiona tus servicios de acarreo de manera profesional</p>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-value" id="totalClientes">0</div>
+            <div class="stat-label">Clientes</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="totalFacturas">0</div>
+            <div class="stat-label">Facturas</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value" id="totalPendiente">$0</div>
+            <div class="stat-label">Por Cobrar</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <div id="actionNuevoCliente" class="action-card" role="button" tabindex="0">
+          <div class="action-icon primary">👤</div>
+          <div class="action-title">Nuevo Cliente</div>
+          <div class="action-description">Registra un nuevo cliente</div>
+        </div>
+        <div id="actionNuevaFactura" class="action-card" role="button" tabindex="0">
+          <div class="action-icon secondary">📋</div>
+          <div class="action-title">Nueva Factura</div>
+          <div class="action-description">Crea una cuenta de cobro</div>
+        </div>
+        <div id="actionRegistrarPago" class="action-card" role="button" tabindex="0">
+          <div class="action-icon success">💰</div>
+          <div class="action-title">Registrar Pago</div>
+          <div class="action-description">Registra un pago recibido</div>
+        </div>
+        <div id="actionDashboard" class="action-card" role="button" tabindex="0">
+          <div class="action-icon warning">📊</div>
+          <div class="action-title">Dashboard</div>
+          <div class="action-description">Ve tus estadísticas</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA: DASHBOARD -->
+    <section id="dashboard" class="view">
+      <h2 class="section-title">📊 Dashboard</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Total Facturado</div>
+            <div class="action-icon primary">💵</div>
+          </div>
+          <div id="totalFacturado">$0</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Total Cobrado</div>
+            <div class="action-icon success">✅</div>
+          </div>
+          <div id="totalCobrado">$0</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Por Cobrar</div>
+            <div class="action-icon warning">⏳</div>
+          </div>
+          <div id="totalPendienteDashboard">$0</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Facturas Pendientes</div>
+            <div class="action-icon secondary">📋</div>
+          </div>
+          <div id="facturasPendientes">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA: CLIENTES -->
+    <section id="clientes" class="view">
+      <div class="section-header">
+        <h2 class="section-title">👥 Clientes</h2>
+        <button id="btnNuevoCliente" class="btn btn-primary">➕ Nuevo Cliente</button>
+      </div>
+      <div id="listaClientes" class="grid"></div>
+    </section>
+
+    <!-- VISTA: FACTURAS -->
+    <section id="facturas" class="view">
+      <div class="section-header">
+        <h2 class="section-title">📋 Facturas</h2>
+        <button id="btnNuevaFactura" class="btn btn-primary">➕ Nueva Factura</button>
+      </div>
+      <div id="listaFacturas" class="grid"></div>
+    </section>
+  </div>
+
+  <!-- MODAL UNIVERSAL -->
+  <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div id="modalOverlay" class="modal-overlay"></div>
+    <div class="modal-container" role="document">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Modal</h3>
+        <button id="modalClose" class="modal-close" aria-label="Cerrar">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- NAVEGACIÓN INFERIOR -->
+  <nav class="nav" aria-label="Navegación principal">
+    <button class="nav-item active" data-view="inicio">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">Inicio</span>
+    </button>
+    <button class="nav-item" data-view="clientes">
+      <span class="nav-icon">👥</span>
+      <span class="nav-label">Clientes</span>
+    </button>
+    <button class="nav-item" data-view="facturas">
+      <span class="nav-icon">📋</span>
+      <span class="nav-label">Facturas</span>
+    </button>
+    <button class="nav-item" data-view="dashboard">
+      <span class="nav-icon">📊</span>
+      <span class="nav-label">Dashboard</span>
+    </button>
+  </nav>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toast-container"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
